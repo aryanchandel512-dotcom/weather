@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Skycast – Live Weather</title>
+  <link rel="stylesheet" href="weather.css">
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <div class="stars" id="starField"></div>
+
+  <div class="app-shell">
+    <div class="brand">
+      <span class="brand-icon">🌤</span>
+      <h1>Skycast</h1>
+      <p>Live Weather</p>
+    </div>
+
+    <div class="search-wrapper">
+      <div class="search-inner">
+        <input type="text" id="cityInput" placeholder="Search city…" autocomplete="off" />
+        <button id="searchBtn" onclick="getWeather()">
+          <div class="spinner"></div>
+          <span class="btn-label">Search</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="quick-cities">
+      <button class="quick-pill" onclick="quickSearch('New York')">New York</button>
+      <button class="quick-pill" onclick="quickSearch('London')">London</button>
+      <button class="quick-pill" onclick="quickSearch('Tokyo')">Tokyo</button>
+      <button class="quick-pill" onclick="quickSearch('Sydney')">Sydney</button>
+      <button class="quick-pill" onclick="quickSearch('Paris')">Paris</button>
+    </div>
+
+    <div class="error-msg" id="errorMsg">⚠️ <span id="errorText">City not found. Please try another.</span></div>
+
+    <div class="weather-card" id="weatherCard">
+      <div class="city-row">
+        <div>
+          <div class="city-name" id="cityName"></div>
+          <div class="city-country" id="cityCountry"></div>
+        </div>
+        <div class="local-time" id="localTime"></div>
+      </div>
+
+      <div class="main-temp-row">
+        <div class="temp-block">
+          <div class="temp-main" id="tempMain"></div>
+          <div class="temp-feels" id="tempFeels"></div>
+        </div>
+        <div class="weather-icon-big" id="weatherIconBig"></div>
+      </div>
+
+      <div class="desc-pill" id="descPill"></div>
+
+      <div class="stats-grid">
+        <div class="stat-box">
+          <div class="stat-label"><span class="stat-icon">💧</span> Humidity</div>
+          <div class="stat-value" id="statHumidity"></div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label"><span class="stat-icon">💨</span> Wind</div>
+          <div class="stat-value" id="statWind"></div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label"><span class="stat-icon">🌡</span> Pressure</div>
+          <div class="stat-value" id="statPressure"></div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label"><span class="stat-icon">👁</span> Visibility</div>
+          <div class="stat-value" id="statVisibility"></div>
+        </div>
+      </div>
+
+      <hr class="divider">
+
+      <div class="sun-row">
+        <div class="sun-item">
+          <span class="sun-item-icon">🌅</span>
+          <div>
+            <div class="sun-item-label">Sunrise</div>
+            <div class="sun-item-time" id="sunrise"></div>
+          </div>
+        </div>
+        <div class="sun-item">
+          <span class="sun-item-icon">🌇</span>
+          <div>
+            <div class="sun-item-label">Sunset</div>
+            <div class="sun-item-time" id="sunset"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="placeholder-hint" id="hint">
+      <span>🌍</span>
+      Enter a city above to get live weather
+    </div>
+  </div>
+
+  <script src="weather.js"></script>
+</body>
+</html>
